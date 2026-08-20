@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-manrope: "Manrope", sans-serif;
+    --font-inter: "Inter", sans-serif;
+    --font-jbmono: "JetBrains Mono", monospace;
+  }
+
+  * {
+    @apply border-secondary-100 dark:border-secondary-800;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-secondary-900 dark:bg-secondary-950 dark:text-secondary-50 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-accent-400/30 text-secondary-900 dark:text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-white dark:ring-offset-secondary-950 rounded-sm;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-accent-600 dark:text-accent-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:shadow-[0_12px_40px_-6px_rgba(37,99,235,0.75)] hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-secondary-200 dark:border-secondary-700 bg-white/60 dark:bg-white/5 backdrop-blur px-6 py-3 text-sm font-semibold text-secondary-900 dark:text-white transition-all duration-300 hover:border-primary-400 hover:-translate-y-0.5;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-secondary-100 dark:border-secondary-800 bg-white dark:bg-secondary-900/60 shadow-[0_2px_20px_-8px_rgba(15,23,42,0.08)];
+  }
+
+  .glass {
+    @apply bg-white/70 dark:bg-secondary-900/50 backdrop-blur-xl border border-white/40 dark:border-white/10;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+}
